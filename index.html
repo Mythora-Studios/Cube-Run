@@ -11,7 +11,7 @@
 
 
         body {
-            background: black;
+            background: blue;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -182,6 +182,7 @@
             gap: 15px;
             background: rgba(255, 255, 255, 0.1);
             padding: 30px;
+           
         }
 
         .settings-content label {
@@ -240,6 +241,35 @@
             margin-bottom: 10px;
         }
 
+        .finishScreen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 4rem;
+            text-transform: uppercase;
+            color: #FFDE59;
+            padding: 0;
+            margin: 0 0 30px 0;
+            text-shadow: 
+                1px 1px 0px #FF914D,
+                2px 2px 0px #FF914D,
+                3px 3px 0px #FF914D,
+                4px 4px 0px #FF914D,
+                5px 5px 0px #FF914D;
+            text-align: center;
+            z-index: 5;
+        }
+
         .skin-image {
             max-width: 150px;
             max-height: 150px;
@@ -265,7 +295,23 @@
             outline: none; /* Entfernt den Fokus-Rahmen beim Anklicken */
         } 
 
-        .classicSkin .skin-image {
+        .greenSkin {
+            background-color: transparent; /* Entfernt den hellen Standard-Button-Hintergrund */
+            background-image: url("classicSkin.png");
+            width: 100px;
+            height: 100px;
+            
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+            border: 4px solid white;
+            border-radius: 20%;
+            box-sizing: border-box; /* Verhindert, dass der Rahmen die 100px Größe vergrößert */
+            outline: none; /* Entfernt den Fokus-Rahmen beim Anklicken */
+        }
+
+        .classicSkin .skin-image .greenSkin {
             display: block;
             width: 100%;
             height: 100%;
@@ -311,7 +357,7 @@
     <div class="settinContainer" id="settingContainer">
         <button class="BackButton" id="BackButton2">Back</button>
         <div class="settings-content">
-            <label for="lautstärke">Lautstärke</label>
+            <label for="lautstärke">volume</label>
             <input type="range" id="lautstärke" name="lautstärke" min="0" max="1" step="0.01" value="0.5">
         </div>
     </div>
@@ -319,7 +365,7 @@
     <div class="skinContainer" id="skinContainer">
         <button class="BackButton" id="BackButton3">Back</button>
         <div class="skins-content">
-          
+             <button class="greenSkin" id="greenSkin"></button>
              <button class="classicSkin" id="classicSkin"></button>
         </div>
     </div>
@@ -329,9 +375,24 @@
         <button id="restartButton" class="restartButton">Restart</button>
     </div>
 
+    <div class="finishScreen" id="finishScreen">
+        <h1>Level Completed!</h1>
+        <button id="restartButton" class="restartButton">Restart</button>
+        
+    </div>
+
+    <div id='levelSelectScreen' style='display:none;'>
+        <h1>Level Select</h1>
+        <button id='level1Button'>Level 1</button>
+        <button id='level2Button'>Level 2</button>
+        <button id='level3Button'>Level 3</button>
+        <button id='BackButton4'>Back</button>
+    </div>
+
     <audio id="bg-music" preload="auto"></audio>   
 
     <script>
+        let selectedSkin = "spielerTex"
         const startScren = document.getElementById('startScren');
         const startGameButton = document.querySelector('.startGamme');
         const Backbutton = document.getElementById("BackButton");
@@ -350,6 +411,14 @@
         const devSpeedInput = document.getElementById('devSpeed');
         const devModeControls = document.getElementById('devModeControls');
         const devFly = document.getElementById('devFly');
+        const finishScreen = document.getElementById("finishScreen");
+        const classicSkin = document.getElementById("classicSkin");
+        const greenSkin = document.getElementById("greenSkin")
+        const levelSelectScreen = document.getElementById('levelSelectScreen');
+        const level1Button = document.getElementById('level1Button');
+        const level2Button = document.getElementById('level2Button');
+        const level3Button = document.getElementById('level3Button');
+        const BackButton4 = document.getElementById('BackButton4');
         let speed = 160;
         let devMode = false;
         let player;
@@ -361,6 +430,8 @@
         let keys;
         let isFlying = false;
         let isPaused = false;
+
+
         const isMobile =
             navigator.maxTouchPoints > 0 ||
             window.matchMedia("(pointer: coarse)").matches;
@@ -372,6 +443,11 @@
             console.log("Classic Skin ausgewählt");
         });
 
+        greenSkin.addEventListener("click", () => {
+            console.log("greenSkin button clicked!")
+        })
+
+        
                                                                                                                                                                                                                                                                                                                                                                                                                 
 
          
@@ -401,6 +477,19 @@
         startGameButton.addEventListener('click', () => {
             startScren.style.display = 'none';
             colorCubeText.style.display = 'none';
+            levelSelectScreen.style.display = 'flex';
+        });
+
+        BackButton4.addEventListener('click', () => {
+            startScren.style.display = 'flex';
+            colorCubeText.style.display = 'block';
+            levelSelectScreen.style.display = 'none';
+        });
+
+        level1Button.addEventListener('click', () => {
+            startScren.style.display = 'none';
+            colorCubeText.style.display = 'none';
+            levelSelectScreen.style.display = 'none';
             gameContainer.classList.add('aktiv');
         });
 
@@ -439,7 +528,7 @@
             gameOverScreen.style.display = "none";
             startScren.style.display = "flex";
             colorCubeText.style.display = "block";
-            gameContainer.classList.remove('aktiv');
+            levelSelectScreen.style.display = "none";
             const currentScene = game.scene.scenes[0];
             if (currentScene) {
                 resetGame(currentScene);
@@ -551,9 +640,9 @@
 
             this.load.image('flag', 'flag.png');
 
-            this.load.image('buttonLeft', 'left.png');
+            this.load.image('buttonLeft', 'right.png');
 
-            this.load.image('buttonRight', 'right.png');
+            this.load.image('buttonRight', 'left.png');
 
             this.load.image('buttonJump', 'jump.png')
 
@@ -650,6 +739,7 @@
                 colorCubeText.style.display = 'block';
                 gameContainer.classList.remove('aktiv');
                 this.scene.restart();
+                finishScreen.style.display = 'block';
             });
 
             // Kollision zwischen Spieler und Münzen
@@ -669,7 +759,7 @@
 
             if (isMobile) {
 
-            const buttonLeft = this.add.image(1, 500, 'buttonLeft').setOrigin(0, 0).setScrollFactor(0).setScale(0.1).setInteractive();
+            const buttonLeft = this.add.image(1, 500, 'buttonLeft').setOrigin(0, 0).setScrollFactor(0).setScale(2).setInteractive();
 
             buttonLeft.on('pointerdown', () => {
                 this.moveLeft = true;
@@ -678,7 +768,7 @@
                 this.moveLeft = false;
             });
 
-            const buttonRight = this.add.image(200, 500, 'buttonRight').setOrigin(0, 0).setScrollFactor(0).setScale(0.1).setInteractive();
+            const buttonRight = this.add.image(200, 500, 'buttonRight').setOrigin(0, 0).setScrollFactor(0).setScale(2).setInteractive();
 
             buttonRight.on('pointerdown', () => {
                 this.moveRight = true;
@@ -691,7 +781,7 @@
                 this.moveRight = false;
             })
 
-            const buttonJump = this.add.image(900, 500, 'buttonJump').setOrigin(0, 0).setScrollFactor(0).setScale(0.1).setInteractive();
+            const buttonJump = this.add.image(900, 500, 'buttonJump').setOrigin(0, 0).setScrollFactor(0).setScale(2).setInteractive();
 
             buttonJump.on('pointerdown', () => {
             
@@ -794,6 +884,7 @@
             scene.physics.resume();
             scene.scene.restart();
             coins.enableBody(true, true)
+
         };
 
         if (window.innerWidth < 800) {
