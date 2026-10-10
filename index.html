@@ -49,7 +49,7 @@
             pointer-events: auto;
         }
 
-        .startGamme, .settingButton {
+        .startGamme, .settingButton, .deathHomeButton, .finishHomeButton {
             background: linear-gradient(to bottom, #ec5be5, #e02ed1);
             color: rgb(255, 255, 255);
             padding: 15px 0;
@@ -66,7 +66,7 @@
             margin-bottom: 10px;
         }
 
-        .startGamme:hover, .settingButton:hover, .restartButton:hover {
+        .startGamme:hover, .settingButton:hover, .restartButton:hover, .deathHomeButton:hover, .finishHomeButton:hover  {
             transform: scale(1.05);
         }
 
@@ -230,7 +230,7 @@
             padding: 15px 0;
             border-radius: 15px;
             cursor: pointer;
-            box-shadow: 0 0 10px 2px #ec5be5;
+            box-shadow: 0 0 15px 5px #ec5be5;
             border: 5px solid #ffffff;
             font-weight: bold;
             font-size: 26px;
@@ -297,7 +297,7 @@
 
         .greenSkin {
             background-color: transparent; /* Entfernt den hellen Standard-Button-Hintergrund */
-            background-image: url("classicSkin.png");
+            background-image: url("greenSkin.png");
             width: 100px;
             height: 100px;
             
@@ -317,7 +317,11 @@
             height: 100%;
             object-fit: contain;
         }
-       
+
+        .greenSkin:hover, .classicSkin:hover {
+            transform: scale(1.1);
+            transition: transform 0.2s ease-in-out;
+        }
     </style>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,11 +377,13 @@
     <div class="gameOverScreen" id="gameOverScreen">
         <h1>Game Over</h1>
         <button id="restartButton" class="restartButton">Restart</button>
+        <button id="deathHomeButton" class="deathHomeButton">Home</button>
     </div>
 
     <div class="finishScreen" id="finishScreen">
         <h1>Level Completed!</h1>
-        <button id="restartButton" class="restartButton">Restart</button>
+        <button id="finishRestartButton" class="restartButton">Restart</button>
+        <button id="finishHomeButton" class="finishHomeButton">Home</button>
         
     </div>
 
@@ -392,7 +398,13 @@
     <audio id="bg-music" preload="auto"></audio>   
 
     <script>
-        let selectedSkin = "spielerTex"
+        let selectedSkin = localStorage.getItem('selectedSkin');
+        if (selectedSkin === null) {
+            selectedSkin = '1'; // Standard-Skin
+            localStorage.setItem('selectedSkin', selectedSkin);
+        } else {
+            selectedSkin = Number(selectedSkin);
+                   }
         const startScren = document.getElementById('startScren');
         const startGameButton = document.querySelector('.startGamme');
         const Backbutton = document.getElementById("BackButton");
@@ -406,12 +418,15 @@
         const skinContainerBackButton = document.getElementById("BackButton3");
         const gameOverScreen = document.getElementById('gameOverScreen');
         const resetButton = document.getElementById("restartButton");
+        const deathHomeButton = document.getElementById("deathHomeButton");
         const devModeBtn = document.getElementById("devModeBtn");
         const devModeCheckbox = document.getElementById('devModeCheckbox')
         const devSpeedInput = document.getElementById('devSpeed');
         const devModeControls = document.getElementById('devModeControls');
         const devFly = document.getElementById('devFly');
         const finishScreen = document.getElementById("finishScreen");
+        const finishRestartButton = document.getElementById("finishRestartButton");
+        const finishHomeButton = document.getElementById("finishHomeButton");
         const classicSkin = document.getElementById("classicSkin");
         const greenSkin = document.getElementById("greenSkin")
         const levelSelectScreen = document.getElementById('levelSelectScreen');
@@ -441,11 +456,16 @@
 
         classicSkin.addEventListener("click", () => {
             console.log("Classic Skin ausgewählt");
+            selectedSkin = 1;
+            localStorage.setItem('selectedSkin', selectedSkin);
         });
 
         greenSkin.addEventListener("click", () => {
-            console.log("greenSkin button clicked!")
+            console.log("greenSkin button clicked!");
+            selectedSkin = 2;
+            localStorage.setItem('selectedSkin', selectedSkin);
         })
+
 
         
                                                                                                                                                                                                                                                                                                                                                                                                                 
@@ -534,6 +554,48 @@
                 resetGame(currentScene);
             }   
         });
+
+        finishRestartButton.addEventListener("click", () => {
+            finishScreen.style.display = "none";
+            startScren.style.display = "flex";
+            colorCubeText.style.display = "block";
+            levelSelectScreen.style.display = "none";
+            const currentScene = game.scene.scenes[0];
+            if (currentScene) {
+                resetGame(currentScene);
+            }   
+        });
+
+        deathHomeButton.addEventListener("click", () => {
+    gameOverScreen.style.display = "none";
+    startScren.style.display = "flex";
+    colorCubeText.style.display = "block";
+    levelSelectScreen.style.display = "none";
+    
+    // Richtige Klasse zum Verstecken des Spielcontainers verwenden:
+    gameContainer.classList.remove('aktiv');
+
+    const currentScene = game.scene.scenes[0];
+    if (currentScene) {
+        resetGame(currentScene);
+    }   
+});
+
+     finishHomeButton.addEventListener("click", () => {
+        gameOverScreen.style.display = "none";
+        finishScreen.style.display = "none";
+        startScren.style.display = "flex";
+        colorCubeText.style.display = "block";
+        levelSelectScreen.style.display = "none";
+    
+    // Richtige Klasse zum Verstecken des Spielcontainers verwenden:
+    gameContainer.classList.remove('aktiv');
+
+    const currentScene = game.scene.scenes[0];
+    if (currentScene) {
+        resetGame(currentScene);
+    }   
+});
 
         devModeCheckbox.addEventListener("change", (e) => {
         devMode = e.target.checked;
@@ -895,3 +957,4 @@
     </script>
 </body>
 </html>
+
