@@ -1,0 +1,364 @@
+body {
+    background: blue;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.startScren {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 320px;
+    z-index: 1;
+}
+
+.gameContainer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #1e90ff;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.gameContainer.aktiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phaserStage {
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+}
+
+.phaserStage canvas {
+    display: block;
+    width: 1280px;
+    height: 720px;
+}
+
+.activeLevelLabel {
+    position: absolute;
+    top: 20px;
+    left: 110px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #FFDE59;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.startGamme, .settingButton, .deathHomeButton, .finishHomeButton {
+    background: linear-gradient(to bottom, #ec5be5, #e02ed1);
+    color: rgb(255, 255, 255);
+    padding: 15px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 15px 5px #ec5be5;
+    border: 5px solid #ffffff;
+    font-weight: bold;
+    font-size: 26px;
+    width: 320px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: transform 0.1s ease;
+    margin-bottom: 10px;
+}
+
+.startGamme:hover, .settingButton:hover, .restartButton:hover, .deathHomeButton:hover, .finishHomeButton:hover {
+    transform: scale(1.05);
+}
+
+.optionsStart {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-direction: column;
+    width: 320px;
+}
+
+.BackButton {
+    background-color: #ec5be5;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 8px 15px;
+    border: 3px solid white;
+    border-radius: 7px;
+    box-shadow: 0 0 15px 5px white;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    cursor: pointer;
+}
+
+#coinCountContainer {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 24px;
+    color: #FFDE59;
+    text-shadow:
+        1px 1px 0px #FF914D,
+        2px 2px 0px #FF914D,
+        3px 3px 0px #FF914D,
+        4px 4px 0px #FF914D,
+        5px 5px 0px #FF914D;
+}
+
+.color-cube-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 6rem;
+    text-transform: uppercase;
+    color: #FFDE59;
+    padding: 0;
+    margin: 0 0 30px 0;
+    text-shadow:
+        1px 1px 0px #FF914D,
+        2px 2px 0px #FF914D,
+        3px 3px 0px #FF914D,
+        4px 4px 0px #FF914D,
+        5px 5px 0px #FF914D;
+    text-align: center;
+    z-index: 5;
+}
+
+.settinContainer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 255, 0.9);
+    z-index: 8;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.skinContainer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 8;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    background: transparent;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid white;
+}
+
+.skins-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+}
+
+.settings-content label {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.settings-content input[type="range"] {
+    width: 250px;
+    cursor: pointer;
+}
+
+.gameOverScreen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 4rem;
+    text-transform: uppercase;
+    color: #FFDE59;
+    padding: 0;
+    margin: 0 0 30px 0;
+    text-shadow:
+        1px 1px 0px #FF914D,
+        2px 2px 0px #FF914D,
+        3px 3px 0px #FF914D,
+        4px 4px 0px #FF914D,
+        5px 5px 0px #FF914D;
+    text-align: center;
+    z-index: 9;
+}
+
+.restartButton {
+    background: linear-gradient(to bottom, #ec5be5, #e02ed1);
+    color: rgb(255, 255, 255);
+    padding: 15px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 15px 5px #ec5be5;
+    border: 5px solid #ffffff;
+    font-weight: bold;
+    font-size: 26px;
+    width: 320px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: transform 0.1s ease;
+    margin-bottom: 10px;
+}
+
+.finishScreen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 4rem;
+    text-transform: uppercase;
+    color: #FFDE59;
+    padding: 0;
+    margin: 0 0 30px 0;
+    text-shadow:
+        1px 1px 0px #FF914D,
+        2px 2px 0px #FF914D,
+        3px 3px 0px #FF914D,
+        4px 4px 0px #FF914D,
+        5px 5px 0px #FF914D;
+    text-align: center;
+    z-index: 9;
+}
+
+#levelSelectScreen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 6;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#levelSelectScreen h1 {
+    font-size: 3rem;
+    margin: 0 0 15px 0;
+    color: #FFDE59;
+    text-shadow:
+        1px 1px 0px #FF914D,
+        2px 2px 0px #FF914D,
+        3px 3px 0px #FF914D;
+}
+
+#levelSelectScreen button {
+    background: linear-gradient(to bottom, #ec5be5, #e02ed1);
+    color: white;
+    padding: 12px 0;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 15px 5px #ec5be5;
+    border: 4px solid #ffffff;
+    font-weight: bold;
+    font-size: 22px;
+    width: 280px;
+    text-align: center;
+}
+
+#levelSelectScreen button:hover {
+    transform: scale(1.05);
+}
+
+.skin-image {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 20%;
+    border: 5px solid white;
+}
+
+.classicSkin {
+    background-color: transparent;
+    background-image: url('../../assets/spielerSkin.png');
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    border: 4px solid white;
+    border-radius: 20%;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.greenSkin {
+    background-color: transparent;
+    background-image: url('../../assets/greenSkin.png');
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    border: 4px solid white;
+    border-radius: 20%;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.greenSkin:hover, .classicSkin:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease-in-out;
+}
