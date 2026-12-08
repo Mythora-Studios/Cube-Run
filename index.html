@@ -48,6 +48,7 @@
             <label for="lautstärke">volume</label>
             <input type="range" id="lautstärke" name="lautstärke" min="0" max="1" step="0.01" value="0.5">
         </div>
+        <input type="text" id="PIN" inputmode="numeric" maxlength="4" autocomplete="off">
     </div>
 
     <div class="skinContainer" id="skinContainer">
@@ -76,6 +77,12 @@
         <button id="level2Button">Level 2</button>
         <button id="level3Button">Level 3</button>
         <button id="BackButton4">Back</button>
+    </div>
+    <div id="devPanel" hidden>
+        <input type="text" name="devCommands" id="devInput">
+        <button id="devSubmit">Enter</button>
+        <p id="devOutput"></p>
+        <button id="closeDevPanel">Close</button>
     </div>
 
     <audio id="bg-music" preload="auto"></audio>

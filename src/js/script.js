@@ -36,14 +36,16 @@ const level1Button = document.getElementById('level1Button');
 const level2Button = document.getElementById('level2Button');
 const level3Button = document.getElementById('level3Button');
 const BackButton4 = document.getElementById('BackButton4');
+const devInput = document.getElementById("devInput");
+const devOutput = document.getElementById("devOutput");
+const pinInput = document.getElementById("PIN");
+const devPanel = document.getElementById("devPanel");
 
 let speed = 160;
 let devMode = false;
 let player;
-let cursors;
 let isGameOver = false;
 let isLevelFinished = false;
-let keys;
 let isFlying = false;
 let currentLevelKey = 'Level1';
 let coinsP = 0;
@@ -51,6 +53,16 @@ let coinsP = 0;
 const isMobile =
     navigator.maxTouchPoints > 0 ||
     window.matchMedia("(pointer: coarse)").matches;
+
+document.getElementById("devSubmit").addEventListener("click", () => {
+    devOutput.textContent = `Eingabe: ${devInput.value}`
+});
+
+document.getElementById("closeDevPanel").addEventListener("click", () => {
+    devPanel.hidden = true;
+    pinInput.value = "";
+});
+
 
 function fitStageToScreen() {
     if (!phaserStage) return;
@@ -276,6 +288,16 @@ regler.addEventListener("input", (event) => {
     localStorage.setItem('spielLautstaerke', aktuellerWert);
 });
 
+function enterPIN() {
+    if (pinInput.value === "1711") {
+        devPanel.hidden = false;
+    } else {
+        devPanel.hidden = true;
+    }
+}
+
+pinInput.addEventListener("input", enterPIN);
+
 function collectCoin(player, coin) {
     coin.disableBody(true, true);
     coinsP++;
@@ -397,7 +419,14 @@ function setupWorldAndPlayer(scene, worldWidth, worldHeight, buildLevelCallback)
     scene.physics.add.overlap(player, coins, collectCoin, null, scene);
     scene.physics.add.collider(coins, platforms);
 
-    cursors = scene.input.keyboard.createCursorKeys();
+    scene.cursors = scene.input.keyboard.createCursorKeys();
+    scene.keys = scene.input.keyboard.addKeys({
+        left: Phaser.Input.Keyboard.KeyCodes.A,
+        right: Phaser.Input.Keyboard.KeyCodes.D,
+        up: Phaser.Input.Keyboard.KeyCodes.W,
+        down: Phaser.Input.Keyboard.KeyCodes.S,
+        jump: Phaser.Input.Keyboard.KeyCodes.SPACE
+    });
 
     scene.moveLeft = false;
     scene.moveRight = false;
@@ -420,21 +449,19 @@ function setupWorldAndPlayer(scene, worldWidth, worldHeight, buildLevelCallback)
         buttonJump.on('pointerout', () => { scene.jump = false; });
     }
 
-    keys = scene.input.keyboard.addKeys('W,A,S,D,SPACE');
-
     scene.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
     scene.cameras.main.startFollow(player, true, 0.1, 0.1);
 }
 
 function updatePlayer(scene) {
-    if (isGameOver || isLevelFinished || !player || !player.body || !keys || !gameContainer.classList.contains('aktiv')) {
+    if (isGameOver || isLevelFinished || !player || !player.body || !scene.keys || !scene.cursors || !gameContainer.classList.contains('aktiv')) {
         return;
     }
 
-    if (keys.A.isDown || cursors.left.isDown || scene.moveLeft) {
+    if (scene.keys.left.isDown || scene.cursors.left.isDown || scene.moveLeft) {
         player.setVelocityX(-speed);
         player.flipX = true;
-    } else if (keys.D.isDown || cursors.right.isDown || scene.moveRight) {
+    } else if (scene.keys.right.isDown || scene.cursors.right.isDown || scene.moveRight) {
         player.setVelocityX(speed);
         player.flipX = false;
     } else {
@@ -444,9 +471,9 @@ function updatePlayer(scene) {
     if (devMode && isFlying) {
         player.body.allowGravity = false;
 
-        if (keys.W.isDown || cursors.up.isDown || keys.SPACE.isDown || scene.jump) {
+        if (scene.keys.up.isDown || scene.cursors.up.isDown || scene.keys.jump.isDown || scene.jump) {
             player.setVelocityY(-speed);
-        } else if (keys.S.isDown || cursors.down.isDown) {
+        } else if (scene.keys.down.isDown || scene.cursors.down.isDown) {
             player.setVelocityY(speed);
         } else {
             player.setVelocityY(0);
@@ -454,7 +481,7 @@ function updatePlayer(scene) {
     } else {
         player.body.allowGravity = true;
 
-        if ((keys.SPACE.isDown || keys.W.isDown || cursors.up.isDown || scene.jump) && player.body.touching.down) {
+        if ((scene.keys.jump.isDown || scene.keys.up.isDown || scene.cursors.up.isDown || scene.jump) && player.body.touching.down) {
             player.setVelocityY(-330);
         }
     }
