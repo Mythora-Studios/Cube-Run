@@ -45,6 +45,27 @@ class Level1 extends Phaser.Scene {
                 c.setScale(0.1);
                 c.refreshBody();
             });
+
+            scene.enemies = scene.physics.add.group();
+
+            const enemyPositions = [
+                { x: 500, y: 400 },
+                { x: 1200, y: 350 }
+            ];
+
+            enemyPositions.forEach(pos => {
+                const enemy = scene.enemies.create(pos.x, pos.y, 'spielerTex');
+                enemy.setScale(0.1);
+                enemy.setCollideWorldBounds(true);
+                enemy.setBounce(1);
+                enemy.setVelocityX(100);
+            });
+
+            scene.physics.add.collider(scene.enemies, platforms);
+        });
+
+        scene.physics.add.overlap(player, scene.enemies, () => {
+            gameOver(scene);
         });
     }
 

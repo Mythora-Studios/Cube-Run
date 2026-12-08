@@ -420,7 +420,7 @@ function setupWorldAndPlayer(scene, worldWidth, worldHeight, buildLevelCallback)
         buttonJump.on('pointerout', () => { scene.jump = false; });
     }
 
-    keys = scene.input.keyboard.addKeys('W,A,S,D,space');
+    keys = scene.input.keyboard.addKeys('W,A,S,D,SPACE');
 
     scene.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
     scene.cameras.main.startFollow(player, true, 0.1, 0.1);
@@ -431,10 +431,10 @@ function updatePlayer(scene) {
         return;
     }
 
-    if (keys.A.isDown || scene.moveLeft) {
+    if (keys.A.isDown || cursors.left.isDown || scene.moveLeft) {
         player.setVelocityX(-speed);
         player.flipX = true;
-    } else if (keys.D.isDown || scene.moveRight) {
+    } else if (keys.D.isDown || cursors.right.isDown || scene.moveRight) {
         player.setVelocityX(speed);
         player.flipX = false;
     } else {
@@ -444,9 +444,9 @@ function updatePlayer(scene) {
     if (devMode && isFlying) {
         player.body.allowGravity = false;
 
-        if (keys.W.isDown || keys.space.isDown || scene.jump) {
+        if (keys.W.isDown || cursors.up.isDown || keys.SPACE.isDown || scene.jump) {
             player.setVelocityY(-speed);
-        } else if (keys.S.isDown) {
+        } else if (keys.S.isDown || cursors.down.isDown) {
             player.setVelocityY(speed);
         } else {
             player.setVelocityY(0);
@@ -454,7 +454,7 @@ function updatePlayer(scene) {
     } else {
         player.body.allowGravity = true;
 
-        if ((keys.space.isDown || keys.W.isDown || scene.jump) && player.body.touching.down) {
+        if ((keys.SPACE.isDown || keys.W.isDown || cursors.up.isDown || scene.jump) && player.body.touching.down) {
             player.setVelocityY(-330);
         }
     }
